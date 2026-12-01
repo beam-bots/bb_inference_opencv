@@ -58,8 +58,7 @@ back to the CPU without saying so; nothing evision can read reveals which
 one is in use. OpenCV 5's new graph engine also ignores `:target`, printing a
 warning on standard error rather than returning one.
 
-A runtime that answered "yes" to `can?({:accelerator, _})` would be
-reporting what it asked for, not what happened. `BB.Inference.OpenCV`
-answers `false` for every accelerator. If you need to know, measure the
-inference time with and without the option: the `BB.Inference.infer/4`
-telemetry spans time the run on its own.
+`BB.Inference.OpenCV` returns `false` for every accelerator capability,
+because it can't confirm which device is running the model. To compare
+performance with and without an accelerator option, measure the
+`[:bb, :inference, :run]` telemetry span.
