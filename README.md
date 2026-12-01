@@ -32,13 +32,10 @@ end
 
 ## What it can describe
 
-OpenCV has no API for a network's declared inputs, so `describe/1` parses the
-text of `Evision.DNN.Net.dump/1`. That gives every input and output's name,
-element type and shape, in the graph's order, with dynamic dimensions as
-`nil`. It is a debugging format rather than an API and may change between
-OpenCV versions; tested with OpenCV 5.1 through evision 1.1.
-
-It can't report quantisation or layout: both are always `nil`.
+`describe/1` reports every input and output's name, element type and shape,
+but never quantisation or layout, and the runtime can't confirm that an
+accelerator is in use. [What OpenCV can report](documentation/topics/what-opencv-can-report.md)
+explains why.
 
 ## Options
 
@@ -46,10 +43,21 @@ It can't report quantisation or layout: both are always `nil`.
 - `:target` - an OpenCV DNN target id. OpenCV 5's new graph engine ignores
   it, with a warning.
 
-OpenCV falls back to the CPU silently, so the runtime can't confirm an
-accelerator is in use.
-
 ## Installation
+
+With [Igniter](https://hex.pm/packages/igniter):
+
+```bash
+mix igniter.install bb_inference_opencv
+```
+
+This adds the dependency and runs `bb_inference`'s installer, which adds
+`BB.Inference` to the robot's extensions, adds the `:bb_inference` compiler
+so builds fetch model artefacts, and ignores `priv/bb_inference/` in
+`.gitignore`. Pass `--robot MyApp.Robot` to choose the robot. It then prints
+a model declaration using this runtime to paste into the robot.
+
+Or add it to your dependencies by hand:
 
 ```elixir
 def deps do
@@ -58,3 +66,11 @@ def deps do
   ]
 end
 ```
+
+## Documentation
+
+- [What OpenCV can report](https://hexdocs.pm/bb_inference_opencv/what-opencv-can-report.html) -
+  why `describe/1` reads a debugging dump, what it can't report, and why an
+  accelerator can't be confirmed
+- [`bb_inference`](https://hexdocs.pm/bb_inference) - declaring models,
+  codecs and runtimes
