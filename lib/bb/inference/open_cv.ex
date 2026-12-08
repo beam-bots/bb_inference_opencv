@@ -46,6 +46,11 @@ defmodule BB.Inference.OpenCV do
   `Nx.BinaryBackend` before they are returned, which costs around 0.03ms for a
   megabyte, so that a codec can read them without evision.
 
+  ## Images
+
+  `prepare_image/2` prepares image inputs in OpenCV, while the image is still
+  a matrix - see `BB.Inference.OpenCV.Image`.
+
   ## Options
 
   - `:backend` - an OpenCV DNN backend id, such as
@@ -123,6 +128,9 @@ defmodule BB.Inference.OpenCV do
   def can?(:describe_types), do: true
   def can?({:format, :onnx}), do: true
   def can?(_capability), do: false
+
+  @impl true
+  defdelegate prepare_image(frame, spec), to: BB.Inference.OpenCV.Image, as: :prepare
 
   @doc false
   @spec parse_dump(String.t()) :: Description.t()

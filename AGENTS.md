@@ -11,9 +11,11 @@ Guidance for coding agents working on `bb_inference_opencv`.
 ## What this package is
 
 One `BB.Inference.Runtime`, `BB.Inference.OpenCV`, over `evision`. It loads an artefact,
-describes it, and runs it. It never quantises, dequantises or prepares
-inputs: that is the model codec's job, in the task's package. The contract
-and its reasons are in `bb_inference`'s AGENTS.md.
+describes it, and runs it, and prepares image inputs in OpenCV
+(`BB.Inference.OpenCV.Image`, behind `prepare_image/2`). `run/2` never
+quantises or dequantises; an image input is quantised as it is prepared, and
+outputs are dequantised by the model's codec. The contract and its reasons
+are in `bb_inference`'s AGENTS.md.
 
 ## Design decisions worth not re-litigating
 
@@ -27,6 +29,10 @@ and its reasons are in `bb_inference`'s AGENTS.md.
 - **Quantisation and layout are always `nil`.** OpenCV exposes neither.
 - **The empty-network check stays.** OpenCV can return a network with no
   layers for a file it half understood.
+- **Image preparation came from `bb_estimator_object_detection`** unchanged,
+  apart from taking its resize, padding and transform from
+  `BB.Inference.Image.layout_frame/3`, which `BB.Inference.Image.Nx` shares.
+  The parity test against `BB.Inference.Image.Nx` keeps the two in step.
 - **Outputs move to `Nx.BinaryBackend`** so codecs don't need evision to read
   them; it costs about 0.03ms a megabyte.
 
