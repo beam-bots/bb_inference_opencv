@@ -9,7 +9,7 @@ defmodule BB.Inference.OpenCV.MixProject do
   A BB.Inference runtime that runs ONNX models through OpenCV's DNN module, via evision.
   """
 
-  @version "0.1.0"
+  @version "0.1.1"
 
   def project do
     [
