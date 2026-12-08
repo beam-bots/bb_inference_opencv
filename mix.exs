@@ -81,7 +81,7 @@ defmodule BB.Inference.OpenCV.MixProject do
   defp deps do
     [
       {:bb, bb_dep("~> 0.34")},
-      {:bb_inference, bb_dep("~> 0.1", :bb_inference)},
+      {:bb_inference, bb_dep("~> 0.2.1", :bb_inference)},
       {:evision, "~> 1.1"},
       {:nx, "~> 1.0"},
 
